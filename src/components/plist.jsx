@@ -5,7 +5,7 @@ import 'react-toastify/dist/ReactToastify.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 import "../css/plist.css";
-import config from '../config';
+import config from '../services/config';
 
 class PList extends Component {
     state = {

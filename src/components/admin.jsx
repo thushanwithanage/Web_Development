@@ -4,7 +4,8 @@ import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { Link } from 'react-router-dom';
 import "../css/admin.css";
-import config from '../config.js';
+import config from '../services/config.js';
+import { getPrivilegeLevel } from '../services/authService';
 
 class Admin extends Component {
     state = {
@@ -128,22 +129,34 @@ class Admin extends Component {
         };
 
         try {
-            const { data, status } = await axios.post(`${config.apiUrl}/pet`, newPet);
-            if(status === 201)
-            {
-                this.setState(prevState => ({
-                pets: [...prevState.pets, data],
-                    addingNewPet: false,
-                    newPetName: '',
-                    newPetDescription: '',
-                    newPetType: '',
-                }));
-                toast.success("New pet added successfully");
+            const token = localStorage.getItem("authToken");
+            console.log("Token:", token);
+
+            const adminUser = getPrivilegeLevel(token);
+
+            if (token && adminUser) {
+                const headers = {
+                    Authorization: `Bearer ${token}`,
+                };
+                const { data, status } = await axios.post(`${config.apiUrl}/pet`, newPet, { headers });
+                if (status === 201) {
+                    this.setState(prevState => ({
+                        pets: [...prevState.pets, data],
+                        addingNewPet: false,
+                        newPetName: '',
+                        newPetDescription: '',
+                        newPetType: '',
+                    }));
+                    toast.success("New pet added successfully");
+                }
+                else {
+                    toast.error("Error adding new pet");
+                }
             }
-            else
-            {
-                toast.error("Error adding new pet");
+            else {
+                toast.error("Access denied");
             }
+            
         } catch (error) {
             toast.error("Error adding new pet");
         }

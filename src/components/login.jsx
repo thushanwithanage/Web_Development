@@ -1,11 +1,13 @@
 import React, { Component } from "react";
+import { Navigate } from "react-router-dom";
 import axios from "axios";
-import { ToastContainer, toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
-import 'bootstrap/dist/css/bootstrap.min.css';
-
-import "../css/login.css";
-import config from '../config';
+import { ToastContainer } from 'react-toastify';
+import { getPrivilegeLevel } from '../services/authService';
+import { validateLoginForm } from '../services/validateLogin';
+import { handleError } from "../services/errorHandler";
+import config from '../services/config';
+import routes from '../services/routes';
+import LoginForm from '../views/loginForm';
 
 class Login extends Component {
     state = {
@@ -14,10 +16,21 @@ class Login extends Component {
         showErrorAlert: false,
         alertHeading: "",
         alertData: "",
+        redirectTo: null,
+        redirectToRegister: false,
+        errors: {}
     };
 
     changeHandler = (e) => {
-        this.setState({ [e.target.name]: e.target.value });
+        const { name, value } = e.target;
+
+        this.setState(prevState => ({
+            [name]: value,
+            errors: { ...prevState.errors, [name]: '' }
+        }));    };
+
+    handleRegisterClick = () => {
+        this.setState({ redirectToRegister: routes.register });
     };
 
     submitHandler = async (e) => {
@@ -27,68 +40,52 @@ class Login extends Component {
             password: this.state.password,
         };
 
+        const errors = validateLoginForm(this.state, (errors) => this.setState({ errors }));
+        if (Object.keys(errors).length > 0) {
+            return;
+        }
+
         try 
         {
-            const { data } = await axios.post(`${config.apiUrl}/auth`, user);
-            console.log(data);
-            if (data.data)
-            {
-                window.location.href = "/admin";
+            const { data } = await axios.post(`${config.apiUrl}${routes.auth.login}`, user);
+            const adminUser = getPrivilegeLevel(data.token);
+            localStorage.setItem("authToken", data.token);
+            //const token = localStorage.getItem("authToken");
+            //localStorage.removeItem("authToken");
+            //this.setState({ redirectTo: loginUser ? loginUser : "/" });
+
+            if (adminUser) {
+                this.setState({ redirectTo: routes.admin })
             }
-            else
-            {
-                window.location.href = "/plist";
+            else {
+                this.setState({ redirectTo: routes.petlist })
             }
         } 
         catch (e) 
         {
-            toast.error(e.response.data.error);
+            handleError(e);
         }
     };
 
     render() {
-        const { email, password } = this.state;
-        return (
-            <div className="container mt-5">
-                <div className="row justify-content-center">
-                    <div className="col-md-4">
-                        <div className="card p-4 shadow-sm">
-                            <h3 className="text-center mb-4">Pet Shop</h3>
-                            <form onSubmit={this.submitHandler}>
-                                <div className="form-group">
-                                    <label htmlFor="email">Email</label>
-                                    <input
-                                        type="email"
-                                        name="email"
-                                        value={email}
-                                        onChange={this.changeHandler}
-                                        placeholder="Enter email"
-                                        className="form-control"
-                                        id="email"
-                                    />
-                                </div>
-                                <div className="form-group mt-3">
-                                    <label htmlFor="password">Password</label>
-                                    <input
-                                        type="password"
-                                        name="password"
-                                        value={password}
-                                        onChange={this.changeHandler}
-                                        placeholder="Enter password"
-                                        className="form-control"
-                                        id="password"
-                                    />
-                                </div>
-                                <div className="form-group mt-4">
-                                    <button type="submit" className="btn btn-primary w-100">
-                                        Sign In
-                                    </button>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                </div>
+        if (this.state.redirectTo) {
+            return <Navigate to={this.state.redirectTo} replace />;
+        }
+        if (this.state.redirectToRegister) {
+            return <Navigate to={this.state.redirectToRegister} replace />;
+        }
 
+        const { email, password, errors } = this.state;
+        return (
+            <div>
+                <LoginForm
+                    email={email}
+                    password={password}
+                    errors={errors}
+                    changeHandler={this.changeHandler}
+                    submitHandler={this.submitHandler}
+                    handleRegisterClick={this.handleRegisterClick}
+                />
                 <ToastContainer />
             </div>
         );

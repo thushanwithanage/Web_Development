@@ -14,7 +14,7 @@ import {
     Legend,
 } from 'chart.js';
 import "../css/chart.css";
-import config from '../config';
+import config from '../services/config';
 
 ChartJS.register(
     CategoryScale,
