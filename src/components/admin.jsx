@@ -38,24 +38,32 @@ class Admin extends Component {
         if (!confirmDelete) return;
 
         try {
-            const {data} = await axios.get(`${config.apiUrl}/pet/${petId}`);
-            const {status: deleteStatus} = await axios.delete(`${config.apiUrl}/pet/${petId}`);
-            if(deleteStatus === 204)
-            {
-                this.setState(prevState => ({
-                pets: prevState.pets.filter(pet => pet._id !== petId),
-                }));
-                toast.success("Pet deleted successfully");
+            const token = localStorage.getItem("authToken");
+            const adminUser = getPrivilegeLevel(token);
+            const headers = {
+                Authorization: `Bearer ${token}`,
+            };
 
-                const {status: emailStatus} = await axios.post(`${config.apiUrl}/pet/email`, data);
-                if(emailStatus === 200)
-                {
-                    toast.success("Successfully send email to administrator");
+            if (token && adminUser) {
+                const { data } = await axios.get(`${config.apiUrl}/pet/${petId}`);
+                const { status: deleteStatus } = await axios.delete(`${config.apiUrl}/pet/${petId}`, { headers });
+                if (deleteStatus === 204) {
+                    this.setState(prevState => ({
+                        pets: prevState.pets.filter(pet => pet._id !== petId),
+                    }));
+                    toast.success("Pet deleted successfully");
+
+                    const { status: emailStatus } = await axios.post(`${config.apiUrl}/pet/email`, data, { headers });
+                    if (emailStatus === 200) {
+                        toast.success("Successfully send email to administrator");
+                    }
+                }
+                else {
+                    toast.error("Error deleting pet");
                 }
             }
-            else
-            {
-                toast.error("Error deleting pet");
+            else {
+                toast.error("Access denied");
             }
             
         } catch (error) {
@@ -81,21 +89,31 @@ class Admin extends Component {
         };
 
         try {
-            const {status} = await axios.put(`${config.apiUrl}/pet/${editingPet._id}`, updatedPet);
-            if (status === 204)
-            {
-                this.setState(prevState => ({
-                pets: prevState.pets.map(pet =>
-                    pet._id === editingPet._id ? { ...pet, ...updatedPet } : pet
-                ),
-                    editingPet: null,
-                }));
-                toast.success("Pet updated successfully");
+            const token = localStorage.getItem("authToken");
+            const adminUser = getPrivilegeLevel(token);
+            const headers = {
+                Authorization: `Bearer ${token}`,
+            };
+
+            if (token && adminUser) {
+                const { status } = await axios.put(`${config.apiUrl}/pet/${editingPet._id}`, updatedPet, { headers });
+                if (status === 204) {
+                    this.setState(prevState => ({
+                        pets: prevState.pets.map(pet =>
+                            pet._id === editingPet._id ? { ...pet, ...updatedPet } : pet
+                        ),
+                        editingPet: null,
+                    }));
+                    toast.success("Pet updated successfully");
+                }
+                else {
+                    toast.error("Error updating pet");
+                }
             }
-            else
-            {
-                toast.error("Error updating pet");
+            else {
+                toast.error("Access denied");
             }
+            
         } catch (error) {
             toast.error("Error updating pet");
         }
@@ -130,8 +148,6 @@ class Admin extends Component {
 
         try {
             const token = localStorage.getItem("authToken");
-            console.log("Token:", token);
-
             const adminUser = getPrivilegeLevel(token);
 
             if (token && adminUser) {
