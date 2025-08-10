@@ -15,6 +15,7 @@ import {
 } from 'chart.js';
 import "../css/chart.css";
 import config from '../services/config';
+import { getPrivilegeLevel } from '../services/authService';
 
 ChartJS.register(
     CategoryScale,
@@ -42,6 +43,13 @@ class Chart extends Component {
 
     componentDidMount = async () => {
         try {
+
+            const token = localStorage.getItem("authToken");
+            const adminUser = getPrivilegeLevel(token);
+            if (!token || !adminUser) {
+                window.location.href = "/";
+            }
+
             const { data: petTypeCounts } = await axios.get(`${config.apiUrl}/pet/types/count`);
 
             const labels = petTypeCounts.map(item => item.pettype);

@@ -50,9 +50,8 @@ class Login extends Component {
             const { data } = await axios.post(`${config.apiUrl}${routes.auth.login}`, user);
             const adminUser = getPrivilegeLevel(data.token);
             localStorage.setItem("authToken", data.token);
-            //const token = localStorage.getItem("authToken");
-            //localStorage.removeItem("authToken");
-            //this.setState({ redirectTo: loginUser ? loginUser : "/" });
+
+            if (adminUser) { console.log("admin user logging ok") }
 
             if (adminUser) {
                 this.setState({ redirectTo: routes.admin })
@@ -60,9 +59,20 @@ class Login extends Component {
             else {
                 this.setState({ redirectTo: routes.petlist })
             }
+
+            //const email = user.email;
+            //const { count } = await axios.put(`${config.apiUrl}${routes.auth.failedlogin}`, user);
+            //console.log(count);
+
         } 
         catch (e) 
         {
+            if (e?.response?.status === 400 && e?.response?.data?.error === "Invalid credentials") {
+                const { failedlogin } = await axios.put(`${config.apiUrl}${routes.auth.failedlogin}`, user);
+                if (failedlogin?.response?.status === 204) {
+                    console.log("Account will be locked in 3 incorrect password attempts")
+                }
+            }
             handleError(e);
         }
     };

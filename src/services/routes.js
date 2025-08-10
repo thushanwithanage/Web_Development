@@ -4,17 +4,17 @@ const routes = {
     register: "/register",
     admin: "/admin",
     petlist: "/plist",
-    dashboard: "/user/profile",
+    dashboard: "/chart",
 
     // Backend API routes
     auth: {
         login: "/auth",
         signup: "/auth/signup",
-        logout: "/auth/logout",
+        failedlogin: "/auth/failedlogin",
     },
-    user: {
-        getProfile: "/api/user/profile",
-        updateProfile: "/api/user/update",
+    pet: {
+        pettypes: "pet/types",
+        email: "pet/email",
     }
 };
 

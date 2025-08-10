@@ -23,6 +23,12 @@ class Admin extends Component {
 
     componentDidMount = async () => {
         try {
+            const token = localStorage.getItem("authToken");
+            const adminUser = getPrivilegeLevel(token);
+            if (!token || !adminUser) {
+                window.location.href = "/";
+            }
+
             const { data: petData } = await axios.get(`${config.apiUrl}/pet`);
             this.setState({ pets: petData });
 
@@ -43,6 +49,7 @@ class Admin extends Component {
             const headers = {
                 Authorization: `Bearer ${token}`,
             };
+
 
             if (token && adminUser) {
                 const { data } = await axios.get(`${config.apiUrl}/pet/${petId}`);
