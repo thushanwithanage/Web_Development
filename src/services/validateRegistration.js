@@ -1,7 +1,7 @@
 export function validateRegisterForm({ uname, email, password }) {
     const errors = {};
-    if (!uname) {
-        errors.uname = "Enter username";
+    if (!uname || uname.length < 3) {
+        errors.uname = "Enter username. Must be atleast 3 characters";
     }
     if (!email || !/\S+@\S+\.\S+/.test(email)) {
         errors.email = "Invalid email address";

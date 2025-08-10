@@ -7,9 +7,9 @@ import Register from './components/register';
 import PList from './components/plist';
 import Admin from './components/admin';
 import Chart from './components/chart';
+import DogBreeds from './components/dogbreeds';
 
 import 'bootstrap-icons/font/bootstrap-icons.css';
-
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
 root.render(
@@ -20,6 +20,7 @@ root.render(
             <Route exact path="/plist" element={<PList />} />
             <Route exact path="/admin" element={<Admin />} />
             <Route exact path="/chart" element={<Chart />} />
+            <Route exact path="/dog_breeds" element={<DogBreeds />} />
         </Routes>
     </BrowserRouter>
 );

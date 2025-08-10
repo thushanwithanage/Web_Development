@@ -3,6 +3,7 @@ import axios from 'axios';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
+import { Link } from 'react-router-dom';
 
 import "../css/plist.css";
 import config from '../services/config';
@@ -40,6 +41,12 @@ class PList extends Component {
 
         return (
             <div className="container mt-5">
+                <div className="d-flex justify-content-end mb-4">
+                    <Link to="/dog_breeds" className="btn btn-primary">
+                        Dog Breeds
+                    </Link>
+                </div>
+
                 <h2 className="text-center mb-4">Pet List</h2>
 
                 <div className="form-group mb-4">
