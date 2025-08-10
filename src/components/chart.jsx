@@ -118,7 +118,7 @@ class Chart extends Component {
                 {loading ? (
                     <div className="chart-loading">
                         <div className="chart-spinner" role="status">
-                            <span className="visually-hidden">Loading...</span>
+                            <span className="visually-hidden">Loading....</span>
                         </div>
                     </div>
                 ) : (
