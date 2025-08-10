@@ -1,0 +1,117 @@
+[debug] [2025-08-10T20:01:09.806Z] ----------------------------------------------------------------------
+[debug] [2025-08-10T20:01:09.808Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\kalha\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js init
+[debug] [2025-08-10T20:01:09.809Z] CLI Version:   14.12.0
+[debug] [2025-08-10T20:01:09.809Z] Platform:      win32
+[debug] [2025-08-10T20:01:09.809Z] Node Version:  v23.7.0
+[debug] [2025-08-10T20:01:09.809Z] Time:          Sun Aug 10 2025 21:01:09 GMT+0100 (Irish Standard Time)
+[debug] [2025-08-10T20:01:09.809Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2025-08-10T20:01:09.815Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2025-08-10T20:01:09.815Z] > authorizing via signed-in user (kalharawithanage98@gmail.com)
+[info] 
+     ######## #### ########  ######## ########     ###     ######  ########
+     ##        ##  ##     ## ##       ##     ##  ##   ##  ##       ##
+     ######    ##  ########  ######   ########  #########  ######  ######
+     ##        ##  ##    ##  ##       ##     ## ##     ##       ## ##
+     ##       #### ##     ## ######## ########  ##     ##  ######  ########
+
+You're about to initialize a Firebase project in this directory:
+
+  C:\Users\kalha\Downloads\MSC@DBS\Web Development\dbs_B9IS123-main\Front_end
+
+[info] 
+=== Project Setup
+[info] 
+[info] First, let's associate this project directory with a Firebase project.
+[info] You can create multiple project aliases by running firebase use --add, 
+[info] but for now we'll just set up a default project.
+[info] 
+[info] i  If you want to create a project in a Google Cloud organization or folder, please use "firebase projects:create" instead, and return to this command when you've created the project. 
+[debug] [2025-08-10T20:02:48.117Z] Checked if tokens are valid: true, expires at: 1754859649312
+[debug] [2025-08-10T20:02:48.117Z] Checked if tokens are valid: true, expires at: 1754859649312
+[debug] [2025-08-10T20:02:48.120Z] >>> [apiv2][query] POST https://firebase.googleapis.com/v1/projects:checkProjectId [none]
+[debug] [2025-08-10T20:02:48.121Z] >>> [apiv2][body] POST https://firebase.googleapis.com/v1/projects:checkProjectId {"proposedId":"199808"}
+[debug] [2025-08-10T20:02:48.754Z] <<< [apiv2][status] POST https://firebase.googleapis.com/v1/projects:checkProjectId 200
+[debug] [2025-08-10T20:02:48.754Z] <<< [apiv2][body] POST https://firebase.googleapis.com/v1/projects:checkProjectId {"projectIdStatus":"PROJECT_ID_NOT_VALID","suggestedProjectId":"project-2525760528284895997"}
+[debug] [2025-08-10T20:03:05.625Z] Checked if tokens are valid: true, expires at: 1754859649312
+[debug] [2025-08-10T20:03:05.625Z] Checked if tokens are valid: true, expires at: 1754859649312
+[debug] [2025-08-10T20:03:05.627Z] >>> [apiv2][query] POST https://firebase.googleapis.com/v1/projects:checkProjectId [none]
+[debug] [2025-08-10T20:03:05.627Z] >>> [apiv2][body] POST https://firebase.googleapis.com/v1/projects:checkProjectId {"proposedId":"web_development_front_end"}
+[debug] [2025-08-10T20:03:05.873Z] <<< [apiv2][status] POST https://firebase.googleapis.com/v1/projects:checkProjectId 400
+[debug] [2025-08-10T20:03:05.873Z] <<< [apiv2][body] POST https://firebase.googleapis.com/v1/projects:checkProjectId {"error":{"code":400,"message":"Request contains an invalid argument.","status":"INVALID_ARGUMENT"}}
+[debug] [2025-08-10T20:03:05.874Z] Couldn't check if project ID web_development_front_end is available. Original error: FirebaseError: Failed to check if project ID is available. See firebase-debug.log for more info.
+[debug] [2025-08-10T20:03:11.821Z] Checked if tokens are valid: true, expires at: 1754859649312
+[debug] [2025-08-10T20:03:11.821Z] Checked if tokens are valid: true, expires at: 1754859649312
+[debug] [2025-08-10T20:03:11.822Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects [none]
+[debug] [2025-08-10T20:03:11.822Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects {"projectId":"web_development_front_end","name":"web_development_front_end"}
+[debug] [2025-08-10T20:03:12.740Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects 400
+[debug] [2025-08-10T20:03:12.747Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects {"error":{"code":400,"message":"Request contains an invalid argument.","status":"INVALID_ARGUMENT","details":[{"@type":"type.googleapis.com/google.rpc.BadRequest","fieldViolations":[{"field":"project_id","description":"project_id contains invalid characters"},{"field":"display_name","description":"project display name contains invalid characters"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"url":"https://cloud.google.com/resource-manager/reference/rest/v1/projects"}]}]}}
+[debug] [2025-08-10T20:03:12.753Z] FirebaseError: Request to https://cloudresourcemanager.googleapis.com/v1/projects had HTTP Error: 400, Request contains an invalid argument.
+    at responseToError (C:\Users\kalha\AppData\Roaming\npm\node_modules\firebase-tools\lib\responseToError.js:52:12)
+    at RetryOperation._fn (C:\Users\kalha\AppData\Roaming\npm\node_modules\firebase-tools\lib\apiv2.js:312:77)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+[error] 
+[error] Error: Failed to create project. See firebase-debug.log for more info.
+[debug] [2025-08-10T20:03:33.254Z] ----------------------------------------------------------------------
+[debug] [2025-08-10T20:03:33.258Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\kalha\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js init
+[debug] [2025-08-10T20:03:33.259Z] CLI Version:   14.12.0
+[debug] [2025-08-10T20:03:33.259Z] Platform:      win32
+[debug] [2025-08-10T20:03:33.259Z] Node Version:  v23.7.0
+[debug] [2025-08-10T20:03:33.260Z] Time:          Sun Aug 10 2025 21:03:33 GMT+0100 (Irish Standard Time)
+[debug] [2025-08-10T20:03:33.260Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2025-08-10T20:03:33.267Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2025-08-10T20:03:33.268Z] > authorizing via signed-in user (kalharawithanage98@gmail.com)
+[info] 
+     ######## #### ########  ######## ########     ###     ######  ########
+     ##        ##  ##     ## ##       ##     ##  ##   ##  ##       ##
+     ######    ##  ########  ######   ########  #########  ######  ######
+     ##        ##  ##    ##  ##       ##     ## ##     ##       ## ##
+     ##       #### ##     ## ######## ########  ##     ##  ######  ########
+
+You're about to initialize a Firebase project in this directory:
+
+  C:\Users\kalha\Downloads\MSC@DBS\Web Development\dbs_B9IS123-main\Front_end
+
+[info] 
+=== Project Setup
+[info] 
+[info] First, let's associate this project directory with a Firebase project.
+[info] You can create multiple project aliases by running firebase use --add, 
+[info] but for now we'll just set up a default project.
+[info] 
+[info] i  If you want to create a project in a Google Cloud organization or folder, please use "firebase projects:create" instead, and return to this command when you've created the project. 
+[debug] [2025-08-10T20:04:26.272Z] Checked if tokens are valid: true, expires at: 1754859649312
+[debug] [2025-08-10T20:04:26.272Z] Checked if tokens are valid: true, expires at: 1754859649312
+[debug] [2025-08-10T20:04:26.276Z] >>> [apiv2][query] POST https://firebase.googleapis.com/v1/projects:checkProjectId [none]
+[debug] [2025-08-10T20:04:26.276Z] >>> [apiv2][body] POST https://firebase.googleapis.com/v1/projects:checkProjectId {"proposedId":"254136"}
+[debug] [2025-08-10T20:04:26.934Z] <<< [apiv2][status] POST https://firebase.googleapis.com/v1/projects:checkProjectId 200
+[debug] [2025-08-10T20:04:26.935Z] <<< [apiv2][body] POST https://firebase.googleapis.com/v1/projects:checkProjectId {"projectIdStatus":"PROJECT_ID_NOT_VALID","suggestedProjectId":"project-1671458491604312049"}
+[debug] [2025-08-10T20:04:47.468Z] Checked if tokens are valid: true, expires at: 1754859649312
+[debug] [2025-08-10T20:04:47.468Z] Checked if tokens are valid: true, expires at: 1754859649312
+[debug] [2025-08-10T20:04:47.470Z] >>> [apiv2][query] POST https://firebase.googleapis.com/v1/projects:checkProjectId [none]
+[debug] [2025-08-10T20:04:47.470Z] >>> [apiv2][body] POST https://firebase.googleapis.com/v1/projects:checkProjectId {"proposedId":"project-web-front-end"}
+[debug] [2025-08-10T20:04:47.936Z] <<< [apiv2][status] POST https://firebase.googleapis.com/v1/projects:checkProjectId 200
+[debug] [2025-08-10T20:04:47.936Z] <<< [apiv2][body] POST https://firebase.googleapis.com/v1/projects:checkProjectId {"projectIdStatus":"PROJECT_ID_AVAILABLE","suggestedProjectId":"project-web-front-end"}
+[debug] [2025-08-10T20:04:49.694Z] Checked if tokens are valid: true, expires at: 1754859649312
+[debug] [2025-08-10T20:04:49.694Z] Checked if tokens are valid: true, expires at: 1754859649312
+[debug] [2025-08-10T20:04:49.695Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects [none]
+[debug] [2025-08-10T20:04:49.695Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects {"projectId":"project-web-front-end","name":"project-web-front-end"}
+[debug] [2025-08-10T20:04:50.859Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects 200
+[debug] [2025-08-10T20:04:50.859Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects {"name":"operations/create_project.global.8607429958157432374"}
+[debug] [2025-08-10T20:04:50.861Z] Checked if tokens are valid: true, expires at: 1754859649312
+[debug] [2025-08-10T20:04:50.861Z] Checked if tokens are valid: true, expires at: 1754859649312
+[debug] [2025-08-10T20:04:50.862Z] >>> [apiv2][query] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.8607429958157432374 [none]
+[debug] [2025-08-10T20:04:51.531Z] <<< [apiv2][status] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.8607429958157432374 200
+[debug] [2025-08-10T20:04:51.531Z] <<< [apiv2][body] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.8607429958157432374 {"name":"operations/create_project.global.8607429958157432374","metadata":{"@type":"type.googleapis.com/google.cloudresourcemanager.v1.ProjectCreationStatus","ready":true},"done":true,"error":{"code":8,"message":"The project cannot be created because you have exceeded your allotted project quota.","details":[{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"description":"The project cannot be created because you have exceeded your allotted project quota."}]}]}}
+[debug] [2025-08-10T20:04:51.541Z] FirebaseError: The project cannot be created because you have exceeded your allotted project quota.
+    at OperationPoller.poll (C:\Users\kalha\AppData\Roaming\npm\node_modules\firebase-tools\lib\operation-poller.js:24:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async createCloudProject (C:\Users\kalha\AppData\Roaming\npm\node_modules\firebase-tools\lib\management\projects.js:215:29)
+    at async createFirebaseProjectAndLog (C:\Users\kalha\AppData\Roaming\npm\node_modules\firebase-tools\lib\management\projects.js:83:9)
+    at async promptAndCreateNewProject (C:\Users\kalha\AppData\Roaming\npm\node_modules\firebase-tools\lib\init\features\project.js:31:12)
+    at async Object.doSetup (C:\Users\kalha\AppData\Roaming\npm\node_modules\firebase-tools\lib\init\features\project.js:85:31)
+    at async init (C:\Users\kalha\AppData\Roaming\npm\node_modules\firebase-tools\lib\init\index.js:65:13)
+    at async Command.initAction [as actionFn] (C:\Users\kalha\AppData\Roaming\npm\node_modules\firebase-tools\lib\commands\init.js:209:5)
+[error] 
+[error] Error: Failed to create project. See firebase-debug.log for more info.
